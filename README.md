@@ -2,12 +2,12 @@
 
 Hotsite do jogo educativo **Isso é violência?** e protótipo da sua versão digital individual. O jogo faz parte do **marIA**, o projeto de saúde da mulher do dotLAB (Universidade de Pernambuco, UPE).
 
-- `index.html` é o **hotsite**: o projeto, as duas formas de jogar (em sala com cartas e sozinha no celular), a rodada e a pontuação, a base normativa, os materiais, onde buscar ajuda e quem faz.
+- `index.html` é o **hotsite**, com texto baseado na proposta do projeto: apresentação, três campos e público, as duas formas de jogar (em sala com cartas e sozinha no celular), os NEGs, a base normativa, a rede de enfrentamento e quem faz. Uma nota informa que o refinamento e a validação do jogo e do conteúdo fazem parte do projeto a ser desenvolvido.
 - `jogo/index.html` é o **jogo individual**, com aviso de protótipo demonstrativo no topo. A menção à Chamada CNPq 38/2026 fica só no jogo; o hotsite é neutro.
 
 O jogo ajuda mulheres e meninas a reconhecer violências de gênero que aparecem disfarçadas de cuidado, brincadeira, praticidade ou demonstração de afeto, e também situações de respeito que não são violência.
 
-> **Status:** protótipo demonstrativo v0.3.0, feito apenas para ilustrar o jogo proposto ao CNPq (Chamada 38/2026). O texto das cartas ainda será validado por especialistas. Não usar com estudantes antes da validação e da aprovação no Comitê de Ética.
+> **Status:** protótipo demonstrativo v0.4.3, feito apenas para ilustrar o jogo proposto ao CNPq (Chamada 38/2026). O texto das cartas ainda será validado por especialistas. Não usar com estudantes antes da validação e da aprovação no Comitê de Ética.
 
 ## Como funciona
 
@@ -35,8 +35,9 @@ jogo/index.html               jogo individual (HTML, CSS e JavaScript)
 assets/img/maria-logo.svg     assinatura do marIA (símbolo + "maria")
 assets/img/maria-simbolo.svg  símbolo do marIA
 assets/img/azulejo-creme.svg  padrão de azulejo (fundos roxos)
-assets/img/logos/             logos da régua (dotLAB, Coletivo Trovoada)
-assets/img/previa/            prévias das cartas e do manual, com o texto borrado
+assets/img/logos/             logos da régua (UPE, dotLAB, Secretaria da Mulher de PE, Coletivo Trovoada)
+assets/img/caixa-*.png        caixas dos decks de perguntas e de respostas (abertura do hotsite)
+assets/img/jogo-de-cartas.png imagem ilustrativa do jogo (caixas e cartas, texto borrado)
 ```
 
 As cartas do jogo ficam na constante `C` do script em `jogo/index.html`. Cada carta tem: `tag` (contexto), `s` (situação), `o` (alternativas), `a` (índice da resposta), `e` (explicação) e `b` (base). O campo `_v` guarda percentuais de uma versão anterior e não é usado.
@@ -44,10 +45,6 @@ As cartas do jogo ficam na constante `C` do script em `jogo/index.html`. Cada ca
 ## Base normativa (hotsite)
 
 Norma principal: **Lei Maria da Penha** (Lei nº 11.340/2006). Documentos de apoio: CEDAW (Decreto nº 4.377/2002), Convenção de Belém do Pará (Decreto nº 1.973/1996), Convenção sobre a Eliminação da Discriminação Racial (Decreto nº 65.810/1969), Política Nacional de Enfrentamento à Violência contra as Mulheres, Norma Técnica de Uniformização dos Centros de Referência, Manual de Atuação do CNMP, ato normativo do CNJ e Lei nº 14.164/2021.
-
-## Materiais
-
-O hotsite mostra só a estrutura das cartas e do manual, com o texto borrado nas próprias imagens (não por CSS), porque o conteúdo ainda está em validação. Os PDFs de impressão não são publicados.
 
 ## Privacidade e segurança
 
@@ -57,7 +54,6 @@ O hotsite mostra só a estrutura das cartas e do manual, com o texto borrado nas
 
 ## Limitações do protótipo
 
-- Faltam as logos da UPE, da Secretaria da Mulher de Pernambuco e do CNPq na régua (há marcadores no lugar).
 - Não há registro de respostas nem painel; a versão final deve reaproveitar a base do Isso é normal? (eventos anônimos em JSONL e painel com senha).
 
 ## Identidade visual

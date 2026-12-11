@@ -40,7 +40,7 @@ section{padding:clamp(48px,8vw,88px) 0}
 .lead{font-size:18px;max-width:40em;color:var(--soft)}
 .kicker{font:700 12px Unbounded,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--roxo);margin-bottom:10px;display:block}
 /* abertura */
-.hero{background:#6A2C8E url(assets/img/azulejo-creme.svg) 0 0/72px 72px;color:#FFECDC;position:relative;padding:clamp(56px,9vw,104px) 0 clamp(64px,9vw,104px)}
+.hero{overflow:hidden;background:#6A2C8E url(assets/img/azulejo-creme.svg) 0 0/72px 72px;color:#FFECDC;position:relative;padding:clamp(56px,9vw,104px) 0 clamp(64px,9vw,104px)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,7vw,72px);font-weight:900;letter-spacing:-.01em}
 .hero p{font-size:clamp(17px,2vw,20px);max-width:30em;margin-top:18px}
@@ -49,11 +49,17 @@ section{padding:clamp(48px,8vw,88px) 0}
 .btn.claro{background:#FFECDC;color:#6A2C8E}
 .btn.linha{border:2px solid #FFECDC;color:#FFECDC}
 .deck{position:relative;height:340px}
-.deck img{position:absolute;width:200px;border-radius:12px;box-shadow:0 18px 40px rgba(20,5,35,.45)}
+.deck::before{content:"";position:absolute;inset:-30px -10px;background:radial-gradient(closest-side,rgba(255,236,220,.35),rgba(255,236,220,0));pointer-events:none}
+.deck img{position:absolute;width:200px;border-radius:14px;border:5px solid #FFECDC;box-shadow:0 22px 44px rgba(20,5,35,.55)}
 .deck img:nth-child(1){left:8%;top:30px;transform:rotate(-8deg)}
 .deck img:nth-child(2){left:40%;top:0;transform:rotate(6deg)}
+.deck.caixas{height:380px}.deck.caixas::before{display:none}
+.deck.caixas img{border:0;border-radius:0;box-shadow:none;width:200px;filter:drop-shadow(0 22px 26px rgba(20,5,35,.5))}
+.deck.caixas img:nth-child(1){left:6%;top:0;transform:none}
+.deck.caixas img:nth-child(2){left:42%;top:40px;transform:none}
+@media (max-width:760px){.deck{height:250px}.deck img{width:150px}.deck.caixas{height:300px}.deck.caixas img{width:150px}}
 .strip{position:absolute;left:0;right:0;bottom:0;height:8px;display:flex}.strip i{flex:1}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}.deck{height:250px}.deck img{width:150px}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
 /* grids */
 .grid{display:grid;gap:18px}
 .g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
@@ -65,16 +71,16 @@ section{padding:clamp(48px,8vw,88px) 0}
 .box.forte .tag{background:#FFECDC;color:#6A2C8E}
 .box.forte a.btn{background:#FFECDC;color:#6A2C8E;min-height:46px;margin-top:6px}
 .alt{background:var(--card)}
-/* passos */
-.passos{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:p}
-.passos li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px;counter-increment:p}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--roxo);color:var(--onroxo);font:700 15px Unbounded,sans-serif;margin-bottom:10px}
-.passos b{display:block;font-family:Unbounded,sans-serif;font-size:15px}
-.passos span{font-size:14px;color:var(--soft)}
-@media (max-width:760px){.passos{grid-template-columns:1fr 1fr}}
-.pontos{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.pontos div{flex:1 1 200px;border-radius:16px;padding:14px 18px;background:var(--lilas)}
-.pontos strong{font:900 28px Unbounded,sans-serif;color:var(--roxo);display:block}
+.nota{margin-top:20px;border:2px dashed var(--roxo);background:var(--lilas);border-radius:16px;padding:14px 18px;font-size:15px}.nota b{color:var(--roxo)}
+.lista{margin:0;padding-left:20px}.lista li{margin-bottom:8px}
+.rede{margin:20px 0 0;padding-left:20px;columns:2;column-gap:32px}.rede li{margin-bottom:8px;break-inside:avoid}
+@media (max-width:760px){.rede{columns:1}}
+.ajuda strong{font-size:26px}
+.fecho{background:#6A2C8E url(assets/img/azulejo-creme.svg) 0 0/72px;color:#FFECDC;text-align:center;padding:clamp(40px,7vw,72px) 0}
+.fecho p{font:700 clamp(20px,3vw,30px)/1.3 Unbounded,sans-serif;max-width:28em;margin:0 auto;text-wrap:balance}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.pills span{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--roxo);border-radius:12px;padding:8px 14px;font-weight:600;font-size:14px}
+.rede-l{margin-top:18px;max-width:46em}
+.produto{margin:8px 0 28px}.produto img{width:100%;max-width:880px;display:block;margin:0 auto}.produto figcaption{text-align:center;font-size:13px;color:var(--soft);margin-top:6px}
 /* base normativa */
 .lei{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;background:#6A2C8E url(assets/img/azulejo-creme.svg) 0 0/72px;color:#FFECDC;border-radius:24px;padding:clamp(24px,4vw,40px);margin:24px 0 28px}
 .lei .num{font:900 clamp(32px,5vw,52px)/1 Unbounded,sans-serif}
@@ -87,28 +93,19 @@ section{padding:clamp(48px,8vw,88px) 0}
 .docs small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
 @media (max-width:760px){.docs{grid-template-columns:1fr}}
 h3.grupo{margin:28px 0 12px;font-size:15px;color:var(--roxo)}
-/* materiais */
-.mat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-.mat figure{margin:0}
-.mat img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
-.mat figcaption{font-size:13px;color:var(--soft);margin-top:6px}
-.manual{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
-.manual img{width:100%;display:block;border-radius:6px;border:1px solid var(--line)}
-@media (max-width:760px){.mat{grid-template-columns:1fr 1fr}.manual{grid-template-columns:repeat(3,1fr)}}
-.selo{display:inline-block;margin-top:16px;font-size:14px;border:2px dashed var(--roxo);border-radius:12px;padding:8px 14px;background:var(--lilas)}
 /* ajuda */
 .ajuda{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .ajuda div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .ajuda strong{display:block;font:900 30px Unbounded,sans-serif;color:var(--roxo)}
 @media (max-width:760px){.ajuda{grid-template-columns:1fr 1fr}}
 /* régua */
-.regua{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;background:#fff;border-radius:18px;padding:20px 24px;margin-top:20px;color:#2B1140}
+.regua{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);justify-content:center;align-items:flex-start;background:#EFE3F6;border-radius:18px;padding:20px 24px;margin-top:20px;color:#2B1140}
 .regua .gr{display:flex;flex-direction:column;gap:8px}
 .regua .rot{font-size:12px;font-weight:600;color:#5b4670;text-align:left}
-.regua .lg{display:flex;align-items:center;gap:16px;min-height:52px}
-.regua img{height:44px;width:auto}
-.ph{display:grid;place-items:center;height:44px;padding:0 12px;border:1.5px dashed #9b6dbb;border-radius:8px;font-size:12px;color:#6A2C8E;text-align:center;line-height:1.2}
-.sep{width:1px;align-self:stretch;background:#E6D8F0}
+.regua .lg{display:flex;align-items:center;gap:20px;min-height:56px}
+.regua img{height:52px;width:auto}.regua img.sm{height:64px;border-radius:8px}
+.ph{display:grid;place-items:center;height:52px;padding:0 12px;border:1.5px dashed #9b6dbb;border-radius:8px;font-size:12px;color:#6A2C8E;text-align:center;line-height:1.2}
+.sep{width:1px;align-self:stretch;background:#CDB6DE}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--soft)}
 </style>
 </head>
@@ -117,11 +114,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
  <div class="wrap">
   <a class="brand" href="#inicio"><img src="assets/img/maria-simbolo.svg" alt=""><span>Isso é violência?<small>um jogo do marIA</small></span></a>
   <nav aria-label="Seções">
-   <a href="#projeto">O projeto</a><a href="#jogo">O jogo</a><a href="#base">Base normativa</a><a href="#materiais">Materiais</a><a href="#quem">Quem faz</a>
+   <a href="#projeto">O projeto</a><a href="#jogo">O jogo</a><a href="#negs">NEGs</a><a href="#base">Base normativa</a><a href="#ajuda">Rede</a><a href="#quem">Quem faz</a>
    <a class="cta" href="jogo/index.html">Jogar</a>
   </nav>
  </div>
- <div class="aviso"><b>Em construção.</b> As situações e os materiais ainda passam por validação com especialistas.</div>
+ <div class="aviso"><b>Em construção.</b> O refinamento e a validação do jogo e do conteúdo fazem parte do projeto.</div>
 </header>
 
 <main id="inicio">
@@ -129,10 +126,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
  <div class="wrap">
   <div>
    <h1>Isso é violência?</h1>
-   <p>Um jogo de cartas para reconhecer as violências de gênero contra as mulheres que aparecem disfarçadas no dia a dia: no namoro, na família, na escola e nas redes.</p>
+   <p>Um jogo de cartas para reconhecer as violências de gênero contra as mulheres que aparecem disfarçadas no dia a dia: no namoro, na família, na escola e nas redes sociais.</p>
    <div class="btns"><a class="btn claro" href="jogo/index.html">Jogar agora</a><a class="btn linha" href="#jogo">Conheça o jogo de cartas</a></div>
   </div>
-  <div class="deck" aria-hidden="true"><img src="assets/img/previa/pergunta-verso.jpg" alt=""><img src="assets/img/previa/resposta-verso.jpg" alt=""></div>
+  <div class="deck caixas" aria-hidden="true"><img src="assets/img/caixa-perguntas.png" alt=""><img src="assets/img/caixa-respostas.png" alt=""></div>
  </div>
  <div class="strip"><i style="background:#E9A23B"></i><i style="background:#8FDCD6"></i><i style="background:#2A9C97"></i><i style="background:#0D5257"></i></div>
 </section>
@@ -140,13 +137,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
 <section id="projeto">
  <div class="wrap">
   <span class="kicker">O projeto</span>
-  <h2>Nomear a violência é o primeiro passo</h2>
-  <p class="lead">Muitas violências não começam com agressão física. Começam com controle, ciúme, humilhação ou exposição, e por isso passam como coisa normal. O Isso é violência? leva essas situações para a conversa, com base na Lei Maria da Penha e nos documentos que orientam o enfrentamento à violência contra as mulheres no Brasil.</p>
-  <div class="grid g3" style="margin-top:28px">
-   <div class="box"><h3>Reconhecer</h3><p>Situações do cotidiano, escritas de um jeito sutil, para treinar o olhar sobre o que é e o que não é violência.</p></div>
-   <div class="box"><h3>Conversar</h3><p>Em sala, o jogo pede discussão e voto em grupo. O desacordo também conta e vira assunto da conversa.</p></div>
-   <div class="box"><h3>Saber onde buscar ajuda</h3><p>Toda explicação traz a base legal e lembra a rede de apoio, como o Ligue 180.</p></div>
+  <h2>Mais do que um jogo</h2>
+  <p class="lead">O projeto marIA: Isso é violência? propõe o desenvolvimento, a validação e a avaliação de uma metodologia educativa inovadora, estruturada a partir de um jogo em formatos físico e digital, destinada à prevenção das violências de gênero contra as mulheres e ao enfrentamento à desinformação entre adolescentes e jovens.</p>
+  <div class="grid g2" style="margin-top:8px">
+   <p>A iniciativa parte do reconhecimento de que as violências de gênero não se manifestam apenas em episódios explícitos de agressão. Também são sustentadas por discursos, estereótipos, representações sociais e práticas cotidianas que naturalizam desigualdades, legitimam comportamentos de controle e dificultam o reconhecimento das diferentes formas de violência.</p>
+   <p>A metodologia será acompanhada de formação de professores, manual pedagógico e articulação com os Núcleos de Estudos de Gênero e Enfrentamento às Violências contra as Mulheres (NEGs) das instituições de ensino. Não se pretende desenvolver apenas um jogo, mas uma tecnologia educativa e uma metodologia de formação que possam ser incorporadas às práticas escolares.</p>
   </div>
+  <div class="grid g3" style="margin-top:28px">
+   <div class="box"><h3>Educação em direitos humanos</h3><p>Ampliação do conhecimento sobre igualdade, dignidade, direitos das mulheres e mecanismos de proteção.</p></div>
+   <div class="box"><h3>Letramento midiático e informacional</h3><p>Capacidade de investigar conteúdos, reconhecer desinformação, verificar fontes e questionar narrativas manipuladoras.</p></div>
+   <div class="box"><h3>Estudos de gênero e análise crítica dos discursos</h3><p>Compreensão de como relações de poder, estereótipos e desigualdades são produzidos, reproduzidos e naturalizados.</p></div>
+  </div>
+  <div class="box" style="margin-top:18px"><h3>Para quem</h3><p style="margin:0">Estudantes de 14 a 18 anos, especialmente do ensino médio da rede pública estadual de Pernambuco, e professoras, professores e coordenadores dos NEGs, que fazem a mediação.</p></div>
  </div>
 </section>
 
@@ -154,38 +156,46 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
  <div class="wrap">
   <span class="kicker">O jogo</span>
   <h2>Duas formas de jogar</h2>
+  <figure class="produto"><img src="assets/img/jogo-de-cartas.png" alt="Caixas dos decks de perguntas e de respostas, montes de cartas e cartas espalhadas sobre a mesa, com o texto borrado"><figcaption>Prévia ilustrativa. O texto das cartas aparece borrado porque ainda passa por validação.</figcaption></figure>
   <div class="grid g2" style="margin-top:20px">
    <div class="box"><h3>Em sala, com cartas</h3>
     <div class="meta"><span class="tag">Grupos de 3 ou 5</span><span class="tag">Cerca de 50 minutos</span><span class="tag">Com pessoa mediadora</span></div>
-    <p>A pessoa mediadora lê uma carta de pergunta. Cada grupo discute com o seu deck de respostas e vota. No fim, a turma conversa sobre as respostas e as divergências.</p></div>
+    <p>Cada grupo discute a situação com o seu deck de respostas e vota.</p></div>
    <div class="box forte"><h3>Sozinha, no celular</h3>
     <div class="meta"><span class="tag">10 situações</span><span class="tag">Cerca de 5 minutos</span></div>
-    <p>A versão digital individual: leia a situação, escolha uma resposta e veja a explicação com a base legal.</p>
+    <p>Leia a situação, escolha uma resposta e veja a explicação.</p>
     <a class="btn" href="jogo/index.html">Jogar agora</a></div>
   </div>
+  <div class="nota"><b>Uma versão inicial.</b> As situações, as alternativas e as explicações apresentadas aqui são um ponto de partida, criadas a partir de ideias dos pesquisadores e ferramenta de IA Generativa. O refinamento e a validação do jogo e do conteúdo, com especialistas, fazem parte do projeto a ser desenvolvido.</div>
 
-  <h3 style="margin-top:44px;font-size:20px">Como funciona a rodada em sala</h3>
-  <ol class="passos">
-   <li><b>Pergunta</b><span>A pessoa mediadora lê a situação e diz o número da carta.</span></li>
-   <li><b>Discussão</b><span>Cada grupo pega no seu deck a carta de resposta com o mesmo número.</span></li>
-   <li><b>Votação</b><span>Voto obrigatório. O grupo anota a decisão e quantos votos teve cada alternativa.</span></li>
-   <li><b>Revelação</b><span>Todos os grupos mostram a resposta ao mesmo tempo.</span></li>
-   <li><b>Pontos</b><span>Marcam-se os pontos no placar.</span></li>
-   <li><b>Explicação</b><span>A pessoa mediadora lê a explicação, a lei e a rede de apoio.</span></li>
-  </ol>
-  <div class="pontos">
-   <div><strong>3</strong>pontos quando a maioria do grupo vota na resposta correta</div>
-   <div><strong>1</strong>ponto quando a resposta correta aparece só nos votos da minoria</div>
-   <div><strong>0</strong>quando ninguém do grupo vota na resposta correta</div>
+ </div>
+</section>
+
+<section id="negs">
+ <div class="wrap">
+  <span class="kicker">Nas escolas</span>
+  <h2>Os NEGs como espaços de experimentação</h2>
+  <div class="grid g2" style="margin-top:12px">
+   <div><p class="lead" style="color:var(--ink)">Os Núcleos de Estudos de Gênero e Enfrentamento às Violências contra as Mulheres constituirão os principais espaços de aplicação e experimentação da metodologia.</p>
+   <p>A escolha dos NEGs não é apenas operacional. É uma decisão pedagógica e institucional: o projeto pretende desenvolver uma ferramenta que possa ser incorporada às práticas de formação, pesquisa e intervenção já realizadas nesses núcleos.</p>
+   <p>Em Pernambuco, o Decreto Estadual nº 60.374, de 5 de março de 2026, instituiu os NEGs nas instituições da Rede Pública Estadual de Ensino, incluindo Ensino Fundamental II, Ensino Médio e Educação Profissional.</p></div>
+   <div class="box"><h3>O papel dos NEGs</h3>
+    <ol class="lista">
+     <li><b>Escuta e diagnóstico:</b> identificar questões vivenciadas pelos estudantes e necessidades pedagógicas das escolas.</li>
+     <li><b>Cocriação:</b> participar da avaliação da linguagem, dos cenários e dos desafios do jogo.</li>
+     <li><b>Experimentação:</b> realizar partidas-piloto e testar os formatos físico e digital.</li>
+     <li><b>Avaliação:</b> colaborar com a coleta de percepções sobre a experiência educativa.</li>
+     <li><b>Disseminação:</b> incorporar a metodologia às atividades educativas do núcleo, respeitadas as condições de cada escola.</li>
+    </ol></div>
   </div>
  </div>
 </section>
 
-<section id="base">
+<section id="base" class="alt">
  <div class="wrap">
   <span class="kicker">Base normativa</span>
   <h2>De onde vêm as respostas</h2>
-  <p class="lead">Cada carta se apoia em uma norma ou documento oficial. A referência principal é a Lei Maria da Penha.</p>
+  <p class="lead">Todo o projeto tem como referência principal a Lei Maria da Penha e outros documentos oficiais.</p>
   <div class="lei">
    <div class="num">11.340<br>/2006</div>
    <div><h3 style="font-size:22px">Lei Maria da Penha</h3>
@@ -211,53 +221,33 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
  </div>
 </section>
 
-<section id="materiais" class="alt">
- <div class="wrap">
-  <span class="kicker">Materiais</span>
-  <h2>O que vem na caixa</h2>
-  <p class="lead">Um deck de perguntas, decks de respostas para os grupos, folhas de registro e o manual do jogo. Os textos aparecem borrados porque ainda estão em validação.</p>
-  <div class="mat">
-   <figure><img src="assets/img/previa/pergunta-verso.jpg" alt="Verso creme da carta de pergunta, com o número 01"><figcaption>Carta de pergunta · verso</figcaption></figure>
-   <figure><img src="assets/img/previa/pergunta-frente.jpg" alt="Frente da carta de pergunta, com o texto borrado"><figcaption>Carta de pergunta · frente: situação, alternativas, explicação e base legal</figcaption></figure>
-   <figure><img src="assets/img/previa/resposta-verso.jpg" alt="Verso roxo da carta de resposta, com o número 01"><figcaption>Carta de resposta · verso</figcaption></figure>
-   <figure><img src="assets/img/previa/resposta-frente.jpg" alt="Frente da carta de resposta, com o texto borrado"><figcaption>Carta de resposta · frente: situação e alternativas</figcaption></figure>
-  </div>
-  <h3 style="margin-top:40px;font-size:20px">Manual do jogo</h3>
-  <div class="manual" aria-label="Páginas do manual do jogo, com o texto borrado">
-   <img src="assets/img/previa/manual-01.jpg" alt="Capa do manual"><img src="assets/img/previa/manual-02.jpg" alt=""><img src="assets/img/previa/manual-03.jpg" alt=""><img src="assets/img/previa/manual-04.jpg" alt=""><img src="assets/img/previa/manual-05.jpg" alt=""><img src="assets/img/previa/manual-06.jpg" alt=""><img src="assets/img/previa/manual-07.jpg" alt=""><img src="assets/img/previa/manual-08.jpg" alt=""><img src="assets/img/previa/manual-09.jpg" alt=""><img src="assets/img/previa/manual-10.jpg" alt=""><img src="assets/img/previa/manual-11.jpg" alt=""><img src="assets/img/previa/manual-12.jpg" alt="Contracapa do manual">
-  </div>
-  <span class="selo">Os arquivos para impressão serão liberados depois da validação.</span>
- </div>
-</section>
-
 <section id="ajuda">
  <div class="wrap">
-  <span class="kicker">Onde buscar ajuda</span>
-  <h2>Você não está sozinha</h2>
-  <p class="lead">Se você ou alguém próximo vive uma situação de violência, procure a rede de apoio.</p>
+  <span class="kicker">Rede de enfrentamento</span>
+  <h2>A rede de enfrentamento à violência</h2>
+  <p class="lead">A prevenção e o enfrentamento à violência não dependem apenas da atitude individual de quem vivencia a situação. Existe uma estrutura de serviços e instituições que deve atuar de forma articulada para garantir orientação, proteção, acolhimento, atendimento e acesso à justiça.</p>
   <div class="ajuda">
-   <div><strong>180</strong>Central de Atendimento à Mulher. Gratuito, 24 horas.</div>
-   <div><strong>190</strong>Polícia Militar, em caso de emergência.</div>
-   <div><strong>100</strong>Disque Direitos Humanos, inclusive para crianças e adolescentes.</div>
+   <div><strong>180</strong>Ligue 180 e Ouvidoria da Mulher de Pernambuco: orientação e denúncia.</div>
+   <div><strong>190</strong>Polícia Militar: emergência e risco imediato.</div>
+   <div><strong>DEAM</strong>Delegacias Especializadas de Atendimento à Mulher.</div>
   </div>
-  <p style="margin-top:18px">Em Pernambuco, procure também o Centro de Referência da Mulher da sua cidade, a Delegacia da Mulher e, para menores de 18 anos, o Conselho Tutelar.</p>
+  <p class="rede-l">Também fazem parte da rede: Centros de Referência da Mulher, Casas Abrigo, CRAS, CREAS, serviços de saúde, Defensoria Pública, Ministério Público e Poder Judiciário.</p>
  </div>
 </section>
 
 <section id="quem" class="alt">
  <div class="wrap">
   <span class="kicker">Quem faz</span>
-  <h2>Uma equipe de mulheres</h2>
-  <p class="lead">O Isso é violência? é um jogo do marIA, projeto do dotLAB (UPE) sobre saúde da mulher, feito com pesquisadoras com trajetória no enfrentamento à violência de gênero e parceiras da gestão pública e da sociedade civil.</p>
+  <h2>Uma equipe interdisciplinar</h2>
+  <p class="lead">Um projeto do marIA, do dotLAB (UPE), com pesquisadoras de diferentes áreas e parceria da Secretaria da Mulher de Pernambuco e do Coletivo Trovoada.</p>
   <div class="regua">
-   <div class="gr"><span class="rot">Realização</span><div class="lg"><span class="ph">UPE</span><img src="assets/img/logos/dotlab.png" alt="dotLAB"><img src="assets/img/maria-logo.svg" alt="marIA"></div></div>
+   <div class="gr"><span class="rot">Realização</span><div class="lg"><img src="assets/img/logos/upe.png" alt="Universidade de Pernambuco (UPE)"><img src="assets/img/logos/dotlab.png" alt="dotLAB"><img src="assets/img/maria-logo.svg" alt="marIA"></div></div>
    <span class="sep"></span>
-   <div class="gr"><span class="rot">Parceria</span><div class="lg"><span class="ph">Secretaria da<br>Mulher de PE</span><img src="assets/img/logos/coletivo-trovoada.png" alt="Coletivo Trovoada"></div></div>
-   <span class="sep"></span>
-   <div class="gr"><span class="rot">Apoio</span><div class="lg"><span class="ph">CNPq</span></div></div>
+   <div class="gr"><span class="rot">Parceria</span><div class="lg"><img class="sm" src="assets/img/logos/secretaria-mulher-pe.png" alt="Secretaria da Mulher · Governo de Pernambuco"><img src="assets/img/logos/coletivo-trovoada.png" alt="Coletivo Trovoada"></div></div>
   </div>
  </div>
 </section>
+<section class="fecho"><div class="wrap"><p>Porque mudar a história também começa quando aprendemos a questionar aquilo que sempre nos disseram que era normal.</p></div></section>
 </main>
 
 <footer><div class="wrap">Isso é violência? é um jogo do marIA, um projeto do dotLAB (UPE) sobre saúde da mulher.</div></footer>
